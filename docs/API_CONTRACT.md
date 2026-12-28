@@ -33,7 +33,7 @@ GET /api/scatter?x=meals_served      (points for the scatter chart, max 500)
 
 GET /api/records?page=1&page_size=15&search=&sort_by=&order=asc
 -> {"total": 867, "page": 1, "rows": [{"date": "2022-12-19", "meals_served": 196,
-    "kitchen_staff": 13, "temperature_C": 27.89, "humidity_percent": 45.36,
+    "kitchen_staff": 13, "temperature_c": 27.89, "humidity_percent": 45.36,
     "day_of_week": 0, "special_event": 0, "past_waste_kg": 7.74,
     "staff_experience": "intermediate", "waste_category": "dairy",
     "food_waste_kg": 28.95}, ...]}
@@ -45,7 +45,7 @@ GET /api/model-info
     "inputs": [
       {"name": "meals_served", "type": "number", "min": 100, "max": 5000},
       {"name": "kitchen_staff", "type": "number", "min": 5, "max": 19},
-      {"name": "temperature_C", "type": "number", "min": 0, "max": 45},
+      {"name": "temperature_c", "type": "number", "min": 0, "max": 45},
       {"name": "humidity_percent", "type": "number", "min": 30, "max": 90},
       {"name": "day_of_week", "type": "number", "min": 0, "max": 6},
       {"name": "special_event", "type": "number", "min": 0, "max": 1},
@@ -54,7 +54,7 @@ GET /api/model-info
       {"name": "waste_category", "type": "select", "options": ["meat","dairy","vegetables","grains"]}]}
 
 POST /api/predict
-body: {"features": {"meals_served": 300, "kitchen_staff": 12, "temperature_C": 22,
+body: {"features": {"meals_served": 300, "kitchen_staff": 12, "temperature_c": 22,
        "humidity_percent": 60, "day_of_week": 2, "special_event": 0, "past_waste_kg": 27,
        "staff_experience": "beginner", "waste_category": "meat"}}
 -> {"prediction": 41.2, "unit": "kg", "note": "Model estimate based on historical data, not a guarantee."}
