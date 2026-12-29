@@ -1,0 +1,1 @@
+export default function Assistant() { return <h2>AI Assistant</h2>; }

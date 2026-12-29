@@ -1,0 +1,1 @@
+export default function Insights() { return <h2>EDA &amp; Insights</h2>; }
