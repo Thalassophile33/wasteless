@@ -1,0 +1,1 @@
+export default function About() { return <h2>About &amp; Methodology</h2>; }
