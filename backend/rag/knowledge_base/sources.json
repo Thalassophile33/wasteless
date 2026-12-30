@@ -1,0 +1,15 @@
+{
+  "leftovers_safety.txt": {"title": "Leftovers and Food Safety (USDA FSIS)", "url": "https://www.fsis.usda.gov/es/node/3288"},
+  "food_safety_basics.txt": {"title": "Keep Food Safe: Food Safety Basics (USDA FSIS)", "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/steps-keep-food-safe"},
+  "kitchen_companion.pdf": {"title": "Kitchen Companion (USDA FSIS)", "url": "https://www.fsis.usda.gov/sites/default/files/media_file/2020-12/Kitchen-Companion.pdf"},
+  "cooking_for_groups.pdf": {"title": "Cooking for Groups (USDA FSIS)", "url": "https://www.fsis.usda.gov/sites/default/files/media_file/2021-04/Cooking_for_Groups.pdf"},
+  "storage_chart.pdf": {"title": "Refrigerator and Freezer Storage Chart (FDA)", "url": "https://fda.gov/media/101389/download"},
+  "storing_food_safely.txt": {"title": "Are You Storing Food Safely? (FDA)", "url": "https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"},
+  "food_loss_waste.txt": {"title": "Food Loss and Waste (FDA)", "url": "https://www.fda.gov/food/consumers/food-loss-and-waste"},
+  "waste_toolkit.pdf": {"title": "Reducing Wasted Food and Packaging Toolkit (US EPA)", "url": "https://www.epa.gov/sites/production/files/2015-08/documents/reducing_wasted_food_pkg_tool.pdf"},
+  "restaurant_tips.pdf": {"title": "Food Loss Prevention Options for Restaurants (US EPA)", "url": "https://www.epa.gov/sites/production/files/2016-08/documents/food_loss_prevention_options_restaurants_august_2016.pdf"},
+  "university_tips.pdf": {"title": "Food Loss Prevention Options for Universities (US EPA)", "url": "https://www.epa.gov/sites/default/files/2016-08/documents/food_loss_prevention_options_universities_august_2016.pdf"},
+  "portion_specs.pdf": {"title": "Creating Portion Specs to Reduce Food Waste (ReFED)", "url": "https://foodwastepact.refed.org/uploads/venue-toolkit-portion-specs.pdf"},
+  "DATA_DICTIONARY.md": {"title": "WasteLess dataset data dictionary", "url": "project document"},
+  "about_dataset.md": {"title": "About the WasteLess dataset", "url": "project document"}
+}
