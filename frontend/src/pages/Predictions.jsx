@@ -13,9 +13,10 @@ export default function Predictions() {
   useEffect(() => {
     if (!info.data) return;
     const defaults = {};
+    const rawFeatures = info.data.inputs || info.data.features || [];
     const features =
-      info.data.features && info.data.features.length > 0
-        ? info.data.features
+      rawFeatures.length > 0
+        ? rawFeatures
         : [
             { name: "meals_served", default: 200 },
             { name: "kitchen_staff", default: 10 },
@@ -60,7 +61,7 @@ export default function Predictions() {
       const res = await api("/api/predict", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ features: payload }),
       });
       setResult(res);
     } catch {
@@ -94,8 +95,8 @@ export default function Predictions() {
       default: "dairy",
     },
   ];
-  const features =
-    model.features && model.features.length > 0 ? model.features : defaultFeatures;
+  const rawFeatures = model.inputs || model.features || [];
+  const features = rawFeatures.length > 0 ? rawFeatures : defaultFeatures;
 
   return (
     <div>
