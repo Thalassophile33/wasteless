@@ -26,7 +26,7 @@ GET /api/waste-by-weekday
 -> [{"day": 0, "total_waste": 5200.1, "avg_waste": 43.0}, ...]     (day 0 = Monday, 6 = Sunday)
 
 GET /api/trend?freq=ME      (ME = monthly, default; W = weekly)
--> [{"period": "2022-01-31", "total_waste": 1200.4}, ...]
+-> [{"period": "2022-01-31", "total_waste": 1200.4, "avg_waste": 45.2}, ...]
 
 GET /api/scatter?x=meals_served      (points for the scatter chart, max 500)
 -> [{"x": 196, "y": 28.9}, ...]       (y is always food_waste_kg)
