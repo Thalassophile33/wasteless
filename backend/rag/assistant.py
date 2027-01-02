@@ -5,6 +5,14 @@ from langchain_community.vectorstores import FAISS
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_groq import ChatGroq
 
+def strip_marks(text: str) -> str:
+    """Remove markdown marks such as ** so the website shows plain text."""
+    return re.sub(r"\*\*|__|`", "", text).strip()
+
+def clean_snippet(text: str, n: int = 220) -> str:
+    """One tidy line per source, with no stray line breaks from the PDFs."""
+    t = re.sub(r"\s+", " ", text).strip()
+    return t[:n] + ("..." if len(t) > n else "")
 try:  # Person A's tool; not added yet
     from app.stats_tool import run_stat, tool_descriptions
 except ImportError:
@@ -61,7 +69,7 @@ def ask(question: str) -> dict:
             used.append("docs")
             context = "\n\n".join(f"[{i+1}] {d.page_content}" for i, (d, s) in enumerate(good))
             sources = [{"title": d.metadata.get("title"), "url": d.metadata.get("url"),
-                        "snippet": d.page_content[:220] + "..."} for d, s in good]
+                        "snippet": clean_snippet(d.page_content)} for d, s in good]
     if route in ("stats", "both") and run_stat:
         choice = pick_tool(question)
         if choice.get("tool") not in (None, "none"):
@@ -73,10 +81,13 @@ def ask(question: str) -> dict:
     prompt = ("You are a food-service waste assistant. Follow these rules strictly:\n"
               "1. Use ONLY the CONTEXT and STATS below. If they are not enough, say so.\n"
               "2. Every number must come from the CONTEXT or STATS. Never invent or estimate numbers.\n"
-              "3. Refer to documents as [1], [2]. This is guidance, not a food-safety certification.\n\n"
+              "3. Refer to documents as [1], [2]. This is guidance, not a food-safety certification.\n"
+              "4. Waste amounts are in kilograms: write 'kg', never 'units'.\n"
+              "5. Write [1], [2] only when you use the CONTEXT. Never add a citation for STATS.\n"
+              "6. Write plain text: no markdown, no ** marks, no headings.\n"
               f"CONTEXT:\n{context or 'none'}\n\n"
               f"STATS:\n{json.dumps(stats) if stats else 'none'}\n\n"
               f"QUESTION: {question}\nANSWER:")
     answer = get_llm().invoke(prompt).content
-    answer = re.sub(r"【(\d+)[^】]*】", r"[\1]", answer)
-    return {"answer": answer, "sources": sources, "used": used, "sufficient_evidence": True}
+    answer = re.sub(r"\[(\d+)[^\]]*\]", r"[\1]", answer)
+    return {"answer":strip_marks(answer), "sources": sources, "used": used, "sufficient_evidence": True}
